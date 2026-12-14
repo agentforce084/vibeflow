@@ -1,0 +1,39 @@
+name: Release
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: stable
+          cache: false
+      - name: Build and verify six downloads
+        run: |
+          bash scripts/build-release.sh "$GITHUB_REF_NAME"
+          exe="dist/$GITHUB_REF_NAME/vibeflow_${GITHUB_REF_NAME}_linux_amd64"
+          test "$("$exe" --version)" = "vibeflow $GITHUB_REF_NAME"
+          bash examples/quickstart/run.sh "$exe"
+      - name: Publish the existing tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes \
+            --title "VibeFlow $GITHUB_REF_NAME" \
+            "dist/$GITHUB_REF_NAME"/vibeflow_* "dist/$GITHUB_REF_NAME/SHA256SUMS"

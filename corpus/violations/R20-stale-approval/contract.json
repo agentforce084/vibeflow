@@ -1,0 +1,13 @@
+{
+  "schema": "vibeflow-contract-1",
+  "id": "CHG-20261101-SAMPLE",
+  "level": "medium",
+  "base": "df1fb37",
+  "spec_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "digest_of": ["spec.md", "acceptance.md"],
+  "scope": ["src/a.go"],
+  "approved": {
+    "by": "someone",
+    "at": "2026-11-10T10:00:00+08:00"
+  }
+}

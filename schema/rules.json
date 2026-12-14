@@ -1,0 +1,367 @@
+{
+  "version": 3,
+  "source": "docs/00-artifacts-and-ids.md#8",
+  "note": "文档是权威，本文件是派生；只存机器字段，标题只存在于文档。implemented 是 §8「实现」列的机器副本。",
+  "rules": [
+    {
+      "id": "R1",
+      "level": "block",
+      "applies": [
+        "medium",
+        "heavy"
+      ],
+      "when": [
+        "authoring"
+      ],
+      "implemented": "done",
+      "message": "FR-001 没有任何 AC 覆盖。在 acceptance.md 里补一条「### AC-00x · 覆盖 FR-001」，或删掉这条需求。"
+    },
+    {
+      "id": "R2",
+      "level": "block",
+      "applies": [
+        "medium",
+        "heavy"
+      ],
+      "when": [
+        "authoring"
+      ],
+      "implemented": "done",
+      "message": "AC-003 没有被任何 STEP 认领。在 tasks.md 的 STEP 行加 covers: [AC-003]，或删除这条判据。"
+    },
+    {
+      "id": "R3",
+      "level": "block",
+      "applies": [
+        "medium",
+        "heavy"
+      ],
+      "when": [
+        "authoring",
+        "verify"
+      ],
+      "implemented": "done",
+      "message": "STEP-002 要改 src/a.go，但授权范围只有 src/b/。要么把该路径加入范围并重新批准，要么改方案。"
+    },
+    {
+      "id": "R4",
+      "level": "block",
+      "applies": [
+        "light",
+        "medium",
+        "heavy"
+      ],
+      "when": [
+        "authoring"
+      ],
+      "implemented": "done",
+      "message": "引用了 FR-009，但文件里不存在这个 ID。检查是否笔误；若该需求已删除，需留墓碑并指向继任者。"
+    },
+    {
+      "id": "R5",
+      "level": "block",
+      "applies": [
+        "light",
+        "medium",
+        "heavy"
+      ],
+      "when": [
+        "authoring"
+      ],
+      "implemented": "done",
+      "message": "FR-003 出现了两次。ID 必须唯一，重复会让历史证据指向错误的承诺。给新的一条换号。"
+    },
+    {
+      "id": "R6",
+      "level": "block",
+      "applies": [
+        "light",
+        "medium",
+        "heavy"
+      ],
+      "when": [
+        "authoring"
+      ],
+      "implemented": "done",
+      "message": "FR-004 已作废却仍被直接引用。改成「FR-004（已作废 → FR-011）」，让读者能追到继任者。"
+    },
+    {
+      "id": "R7",
+      "level": "block",
+      "applies": [
+        "light",
+        "medium",
+        "heavy"
+      ],
+      "when": [
+        "verify"
+      ],
+      "implemented": "done",
+      "message": "AC-002 还没有归宿。跑一次验证并填入 verified / failed / waived / not-run；验了不通过请写 failed，留空等于把它偷偷丢掉。"
+    },
+    {
+      "id": "R8",
+      "level": "hint",
+      "applies": [
+        "light",
+        "medium",
+        "heavy"
+      ],
+      "when": [
+        "authoring"
+      ],
+      "implemented": "done",
+      "message": "AC-004 没有可观察的结果。改成「当…时，应观察到…」，写清看到什么算通过。"
+    },
+    {
+      "id": "R10",
+      "level": "hint",
+      "applies": [
+        "medium",
+        "heavy"
+      ],
+      "when": [
+        "authoring"
+      ],
+      "implemented": "done",
+      "message": "SC-001 没有数字或阈值，无法判断是否达成。补一个可量化的标准。"
+    },
+    {
+      "id": "R11",
+      "level": "block",
+      "applies": [
+        "light",
+        "medium",
+        "heavy"
+      ],
+      "when": [
+        "authoring"
+      ],
+      "implemented": "done",
+      "message": "发现 FR001 / fr-001 / FR_001 这类写法。统一改成 FR-001：大写前缀、短横线、三位补零。"
+    },
+    {
+      "id": "R12",
+      "level": "block",
+      "applies": [
+        "light",
+        "medium",
+        "heavy"
+      ],
+      "when": [
+        "authoring"
+      ],
+      "implemented": "done",
+      "message": "文件带 BOM 或不是 UTF-8。用编辑器另存为「UTF-8（无 BOM）」，否则 frontmatter 会解析失败。"
+    },
+    {
+      "id": "R13",
+      "level": "block",
+      "applies": [
+        "light",
+        "medium",
+        "heavy"
+      ],
+      "when": [
+        "authoring"
+      ],
+      "implemented": "done",
+      "message": "frontmatter 的 scope 与正文「授权范围」不一致。两处必须相同，否则核验按哪一个都可能是错的。"
+    },
+    {
+      "id": "R14",
+      "level": "block",
+      "applies": [
+        "light",
+        "medium",
+        "heavy"
+      ],
+      "when": [
+        "authoring"
+      ],
+      "implemented": "done",
+      "message": "这个变更没有反例。补一条「什么情况算没做到」——写不出来，通常说明需求还没想清楚。"
+    },
+    {
+      "id": "R15",
+      "level": "block",
+      "applies": [
+        "light",
+        "medium",
+        "heavy"
+      ],
+      "when": [
+        "authoring"
+      ],
+      "implemented": "done",
+      "message": "这个变更没有 base（基线提交）。它是创建变更时的 HEAD，核验要靠它比对改动范围；补上后再继续。"
+    },
+    {
+      "id": "R16",
+      "level": "block",
+      "applies": [
+        "light",
+        "medium",
+        "heavy"
+      ],
+      "when": [
+        "verify"
+      ],
+      "implemented": "done",
+      "message": "归宿写成了 {value}，不在 verified/failed/waived/not-run 内。验了不通过请写 failed，没验请写 not-run。"
+    },
+    {
+      "id": "R17",
+      "level": "hint",
+      "applies": [
+        "light",
+        "medium",
+        "heavy"
+      ],
+      "when": [
+        "authoring"
+      ],
+      "implemented": "done",
+      "message": "这条验收命令块没有任何断言（[ ] / grep -q / diff / cmp / exit N），退出码会是 0。加一条断言，或写明为什么只能人工判断。"
+    },
+    {
+      "id": "R18",
+      "level": "block",
+      "applies": [
+        "medium",
+        "heavy"
+      ],
+      "when": [
+        "authoring"
+      ],
+      "implemented": "done",
+      "message": "SC-001 没有任何 AC 覆盖。补一条判据，或在 acceptance.md 里写明为何不设判据（不得留空）。"
+    },
+    {
+      "id": "R19",
+      "level": "hint",
+      "applies": [
+        "light",
+        "medium",
+        "heavy"
+      ],
+      "when": [
+        "authoring"
+      ],
+      "implemented": "done",
+      "message": "判据提到的维度（退出码 / stderr / 不得出现）在命令里没有对应断言。补 $?、2> 或反向 grep，否则命令绿了也证明不了这件事。"
+    },
+    {
+      "id": "R20",
+      "level": "block",
+      "applies": [
+        "light",
+        "medium",
+        "heavy"
+      ],
+      "when": [
+        "authoring"
+      ],
+      "implemented": "done",
+      "message": "批准已失效：内容摘要与 contract.json 记录的不一致。改动了承诺就重新批准（vibeflow approve <目录> --as <人>）。"
+    },
+    {
+      "id": "R21",
+      "level": "block",
+      "applies": [
+        "light",
+        "medium",
+        "heavy"
+      ],
+      "when": [
+        "verify"
+      ],
+      "implemented": "done",
+      "message": "收口前必须有「沉淀」节或 delta.md，写清系统从什么样变成了什么样。没有变化就写「无」并说明理由。"
+    },
+    {
+      "id": "R22",
+      "level": "block",
+      "applies": [
+        "light",
+        "medium",
+        "heavy"
+      ],
+      "when": [
+        "verify"
+      ],
+      "implemented": "done",
+      "message": "delta.md 的增删改没落到 specs/。补齐 capability 字段并完成合并，或在 delta 里改正。"
+    },
+    {
+      "id": "R23",
+      "level": "block",
+      "applies": [
+        "light",
+        "medium",
+        "heavy"
+      ],
+      "when": [
+        "verify"
+      ],
+      "implemented": "done",
+      "message": "沉淀的「规格更新」与 delta.md 矛盾：声称更新了就必须有 delta.md，声称『无』就必须没有。"
+    },
+    {
+      "id": "R24",
+      "level": "block",
+      "applies": [
+        "light",
+        "medium",
+        "heavy"
+      ],
+      "when": [
+        "verify"
+      ],
+      "implemented": "done",
+      "message": "高危路径有改动但规格没有声明。在 spec.md 加「## 高危变更」，逐条写明改了哪个文件、为什么。"
+    },
+    {
+      "id": "R25",
+      "level": "block",
+      "applies": [
+        "light",
+        "medium",
+        "heavy"
+      ],
+      "when": [
+        "verify"
+      ],
+      "implemented": "done",
+      "message": "src/x.go 不在授权范围内。把它加入 spec 的 scope 并重新批准，或撤销这次改动。"
+    },
+    {
+      "id": "R26",
+      "level": "hint",
+      "applies": [
+        "light",
+        "medium",
+        "heavy"
+      ],
+      "when": [
+        "verify"
+      ],
+      "implemented": "done",
+      "message": "AC-001：证据只有结论 \"通过\"。贴命令输出的关键行（如 `ok  包  0.3s`、`exit=1`）；写不出输出，说明这条还没跑。"
+    },
+    {
+      "id": "R27",
+      "level": "hint",
+      "applies": [
+        "light",
+        "medium",
+        "heavy"
+      ],
+      "when": [
+        "verify"
+      ],
+      "implemented": "done",
+      "message": "AC-001：没有「自检」行。写清把什么改错、期望看到什么失败；写不出来，通常说明这条判据还没法验。"
+    }
+  ]
+}

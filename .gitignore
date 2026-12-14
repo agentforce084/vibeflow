@@ -1,0 +1,15 @@
+# 测试与评估产物（本地实验目录，不入库）
+eval/
+
+# 构建产物（make build 不产出文件，这里防手滑）
+/vibeflow
+/vibeflow.exe
+/dist/
+*.test
+*.out
+
+# 编辑器与系统
+.DS_Store
+.idea/
+.vscode/
+*.swp

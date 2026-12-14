@@ -1,0 +1,18 @@
+{
+  "schema": "vibeflow-contract-1",
+  "id": "CHG-20261101-SAMPLE",
+  "level": "medium",
+  "base": "df1fb37",
+  "spec_digest": "sha256:5ecf529a67e8f5c926ec1f5050d21c2d3e73b7e7aa315006cb8d0a6b29818fd4",
+  "digest_of": [
+    "acceptance.md",
+    "spec.md"
+  ],
+  "scope": [
+    "src/a.go"
+  ],
+  "approved": {
+    "by": "fixture",
+    "at": "2026-11-10T19:36:00+08:00"
+  }
+}

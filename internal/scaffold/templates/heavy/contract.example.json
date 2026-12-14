@@ -1,0 +1,16 @@
+{
+  "schema": "vibeflow-contract-1",
+  "id": "CHG-000",
+  "level": "heavy",
+  "base": "df1fb37",
+  "spec_digest": "sha256:<requirements.md + design.md 的摘要>",
+  "scope": ["internal/auth/", "cmd/"],
+  "checks": [
+    "go test ./...",
+    "go run ./cmd/vibeflow check-artifact .vibeflow/changes/CHG-000"
+  ],
+  "approved": {
+    "by": "<批准人>",
+    "at": "YYYY-MM-DDTHH:MM:SS+08:00"
+  }
+}

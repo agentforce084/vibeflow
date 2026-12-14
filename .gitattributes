@@ -1,0 +1,13 @@
+# 换行统一为 LF。
+#
+# 仓库内有两处对字节敏感，改这一行之前先读 docs/00-artifacts-and-ids.md §12.1：
+#   - internal/scaffold/templates/** 与 commands/**：go:embed 嵌的是检出结果，
+#     二进制产物的字节直接取决于检出时的换行；
+#   - corpus/**：contract.json 记录了对 spec.md / acceptance.md 计算的 sha256。
+#
+# Git for Windows 的默认配置 core.autocrlf=true 会把工作树写成 CRLF，
+# 上述两处会一起失效（工件 frontmatter 替换不上；R20 误报"批准已失效"）。
+# 工具侧已经对模板做了换行归一（internal/scaffold 的 toLF），
+# 这里再加一道防线：让检出本身就是 LF，不受使用者 git 配置影响。
+* text=auto eol=lf
+*.sh text eol=lf
