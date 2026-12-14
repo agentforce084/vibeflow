@@ -56,7 +56,7 @@ expect_exit() {
   shift
   "$@" || actual=$?
   if [[ $actual != "$want" ]]; then
-    echo "期望退出码 $want，实际 $actual" >&2
+    echo "期望退出码 ${want}，实际 $actual" >&2
     exit 1
   fi
 }
@@ -73,7 +73,7 @@ result=$(git grep -e '^ready$' -- status.txt)
 # 缺归宿时必须阻断。补全真实结果不需要重新批准。
 expect_exit 1 "$cli" check-artifact --close "$d"
 sed -e 's/自检\*\*：$/自检**：status.txt:1 为 waiting 时 git grep 退出码 1，改为 ready 后退出码 0。/' \
-    -e "s/证据\*\*：$/证据**：git grep 输出 $result，exit=0/" \
+    -e "s/证据\*\*：$/证据**：git grep 输出 ${result}，exit=0/" \
     -e 's/归宿\*\*：$/归宿**：verified/' "$task" > "$task.tmp"
 mv "$task.tmp" "$task"
 "$cli" check-artifact --close "$d"
